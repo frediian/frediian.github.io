@@ -205,6 +205,23 @@ class SharingTests(unittest.TestCase):
         bar = self.page.locator('.c4-tabs').bounding_box()
         self.assertLessEqual(tab['x'] + tab['width'], bar['x'] + bar['width'])
 
+    def test_professional_presentation_and_segments(self):
+        self.configure()
+        self.assertEqual(self.page.locator('.segments dt').all_text_contents(),
+                         ['Segmento 2', 'Segmento 3', 'Segmento 4'])
+        self.assertIn('adquisición de tecnología', self.page.locator('.segments dd').last.inner_text())
+        self.assertEqual(self.page.locator('video').count(), 0)
+        self.assertEqual(self.page.locator('.hero-portrait img').get_attribute('src'),
+                         'assets/freddy-gordillo.webp')
+        introduction = self.page.locator('.presentation p')
+        self.assertFalse(introduction.is_visible())
+        self.page.locator('.presentation summary').focus()
+        self.page.keyboard.press('Enter')
+        self.assertTrue(introduction.is_visible())
+        self.assertIn('Soy ingeniero en Informática', introduction.inner_text())
+        self.page.keyboard.press('Enter')
+        self.assertFalse(introduction.is_visible())
+
     def test_portfolio_navigation_projects_and_contact(self):
         self.configure()
         page = self.page

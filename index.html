@@ -43,12 +43,12 @@
   ]
 }</script>
   <link rel="canonical" href="https://frediian.dev/">
-  <link rel="icon" href="assets/favicon.svg?v=9796cf11b1" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=64b2091d8b" type="image/svg+xml">
   <link rel="stylesheet" href="assets/brand/tokens.css?v=31511f3f78">
-  <link rel="stylesheet" href="assets/styles.css?v=1c99c62c20">
+  <link rel="stylesheet" href="assets/styles.css?v=cae7b0d02a">
   <link rel="stylesheet" href="assets/architecture.css?v=cafbfb18ec">
   <script src="assets/architecture.js?v=aa9225893c" defer></script>
-  <script src="assets/app.js?v=c7a78eb7a0" defer></script>
+  <script src="assets/app.js?v=603d905b99" defer></script>
   <script src="assets/share.js?v=eafdae5334" data-social-manifest="assets/social/services.json?v=88d360cb97" defer></script>
 </head>
 <body id="top">
@@ -75,10 +75,11 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="frediian, inicio">
-        <svg class="brand-logo" viewBox="0 0 62 42" aria-hidden="true">
-          <path d="M9 32Q32 26 52 9" stroke="currentColor" stroke-width="3"/>
-          <circle cx="9" cy="32" r="8.5" fill="currentColor"/><circle cx="52" cy="9" r="8.5" fill="#00ccea"/>
-        </svg>frediian
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" aria-hidden="true"><g transform="translate(10 13) scale(1.12)"><path fill="#102F46" d="M26 14C20.5 14 17 17.5 17 23V76C17 82.5 21 87 27 87S37 82.5 37 76V34H66C73.5 34 79 31 84 25L88 20C90 17 87.5 14 82.5 14H26Z"/>
+<path fill="#17699A" d="M40 14H82.5C87.5 14 90 17 88 20L84 25C80 30 76 33 70 34H40L55 14Z"/>
+<path fill="#51CDE5" d="M37 45H70C76 45 81 49.5 81 55C81 60.5 76 65 70 65H37Z"/>
+<circle cx="80" cy="79" r="7.5" fill="#F6AA71"/></g>
+<text x="137" y="84" fill="#102F46" font-family="Manrope,'DejaVu Sans',Arial,sans-serif" font-weight="800" font-size="68" letter-spacing="-3.5">frediian<tspan fill="#51CDE5">.</tspan></text></svg>
       </a>
       <button class="menu-toggle" type="button" aria-controls="main-menu" aria-label="Menú" aria-expanded="false"><span class="menu-lines" aria-hidden="true"></span></button>
       <nav class="main-menu" id="main-menu" aria-label="Navegación principal">
@@ -297,15 +298,15 @@
           <h2 id="about-title">Cómo trabajo</h2>
           <div class="practice">
             <h3>Liderazgo bajo presión</h3>
-            <p>Priorizo por impacto, coordino al equipo y comunico los avances.</p>
+            <p>Cuando hay varias incidencias, priorizo las que más afectan a los usuarios. Asigno tareas al equipo y comunico los avances.</p>
           </div>
           <div class="practice">
             <h3>Resolución de incidentes</h3>
-            <p>Investigo la causa, valido la solución y documento cómo prevenir fallos.</p>
+            <p>Investigo la causa del fallo, compruebo que el servicio vuelva a funcionar y documento la solución para evitar que el problema se repita.</p>
           </div>
           <div class="practice">
             <h3>Kanban y calidad</h3>
-            <p>Detecto bloqueos en el tablero y aplico estándares de desarrollo seguro.</p>
+            <p>Uso el tablero Kanban para identificar tareas bloqueadas. Reviso los cambios y aplico estándares de desarrollo seguro antes de cada entrega.</p>
           </div>
           <details class="skills-details">
             <summary>Herramientas y tecnologías <span aria-hidden="true">+</span></summary>
@@ -325,19 +326,33 @@
           <h2>Experiencia profesional</h2>
           <div class="practice">
             <h3>Sector financiero</h3>
-            <p>Fui responsable de TI en la Cooperativa Ciudad de Zamora. En CACPEY desarrollé aplicaciones de escritorio, APIs y reportes con SQL Server Reporting Services.</p>
+            <p>He trabajado con cooperativas de ahorro y crédito de tres segmentos.</p>
+            <dl class="segments">
+              <div>
+                <dt>Segmento 2</dt>
+                <dd>Desarrollé aplicaciones de escritorio, APIs y reportes con SQL Server Reporting Services.</dd>
+              </div>
+              <div>
+                <dt>Segmento 3</dt>
+                <dd>Como responsable de TI, administré sistemas y bases de datos, automaticé procesos y supervisé la infraestructura.</dd>
+              </div>
+              <div>
+                <dt>Segmento 4</dt>
+                <dd>Brindé asesoría y consultoría en proyectos de TI y en la adquisición de tecnología.</dd>
+              </div>
+            </dl>
           </div>
           <div class="practice">
             <h3>Sector público</h3>
-            <p>En la Dirección Distrital de Educación administré redes y trabajé con Power BI. En el Consejo Nacional Electoral di soporte a los equipos y sistemas utilizados en las elecciones.</p>
+            <p>En el sector educativo, administré redes y trabajé con Power BI. También di soporte a equipos y aplicaciones durante procesos electorales.</p>
           </div>
           <div class="practice">
             <h3>Formación</h3>
             <p>Ingeniero en Informática por la Universidad Técnica Particular de Loja.</p>
           </div>
           <details class="presentation">
-            <summary>Ver presentación de Frediian <span aria-hidden="true">+</span></summary>
-            <div class="portrait-frame about-video"><video id="profile-video" muted loop playsinline preload="none" poster="assets/frediian-poster.webp" aria-label="Ilustración animada de frediian, desarrollador de software"><source src="assets/frediian-animated.mp4" type="video/mp4">Ilustración animada de Frediian.</video><button id="video-toggle" class="video-toggle" type="button" aria-controls="profile-video" hidden><span class="playback-symbol" aria-hidden="true">Ⅱ</span><span class="playback-label">Pausar animación</span></button></div>
+            <summary>Presentación profesional <span aria-hidden="true">+</span></summary>
+            <p>Soy ingeniero en Informática con experiencia en cooperativas de ahorro y crédito. Desarrollo aplicaciones web y de escritorio, creo API y automatizo procesos. Analizo datos de negocio y los convierto en reportes de SQL Server y tableros de Power BI que facilitan la toma de decisiones. Mi experiencia en infraestructura y seguridad me permite acompañar cada aplicación desde las pruebas hasta su operación diaria. Puedes conocer mi perfil en frediian.dev.</p>
           </details>
         </div>
       </div>
@@ -348,10 +363,11 @@
     <section class="section faq-section" aria-labelledby="faq-title"><div class="container faq-grid"><div><p class="eyebrow">SIN LETRA PEQUEÑA</p><h2 id="faq-title">Dudas frecuentes.</h2></div><div class="faq-list"><details><summary>¿Por dónde empiezo?<span aria-hidden="true">+</span></summary><p>Cuéntame el problema y lo que ya tienes. Revisamos si necesitas desarrollo, arquitectura, datos, IA o una mejora de tu infraestructura antes de proponer herramientas.</p></details><details><summary>¿Cómo se define el presupuesto?<span aria-hidden="true">+</span></summary><p>Los proyectos parten de USD 300. El valor final se define según el tamaño del negocio, usuarios, equipos, funciones, integraciones y soporte. Cada proyecto recibe una propuesta a medida.</p></details><details><summary>¿Las soluciones tienen mensualidades?<span aria-hidden="true">+</span></summary><p>Web, e-commerce y POS con software libre no tienen cuotas por licencia. Dominio, infraestructura, soporte y servicios de terceros pueden tener costos. La facturación electrónica para RIMPE y pequeños negocios se ofrece con suscripción mensual o anual, según obligaciones y requisitos del SRI. No reemplaza la asesoría contable.</p></details></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="#top" aria-label="frediian, volver al inicio"><svg class="brand-logo" viewBox="0 0 62 42" aria-hidden="true">
-          <path d="M9 32Q32 26 52 9" stroke="currentColor" stroke-width="3"/>
-          <circle cx="9" cy="32" r="8.5" fill="currentColor"/><circle cx="52" cy="9" r="8.5" fill="#00ccea"/>
-        </svg>frediian</a><div class="footer-message"><p>Tecnología que resuelve. Tú avanzas.</p><span>Desarrollo · Arquitectura · IA · Seguridad</span></div><a href="https://github.com/frediian" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><nav class="container footer-nav" aria-label="Navegación del pie"><a href="#top">Volver al inicio ↑</a><a href="#proyectos">Proyectos</a><a href="#soluciones">Soluciones</a><a href="#arquitectura-ia">Arquitectura e IA</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav><div class="container footer-bottom"><span>© <span id="current-year">2026</span> Freddy Gordillo · Frediian</span><span>Atención en todo Ecuador</span></div></footer>
+  <footer class="site-footer"><div class="container footer-top"><a class="brand" href="#top" aria-label="frediian, volver al inicio"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 120" aria-hidden="true"><g transform="translate(10 13) scale(1.12)"><path fill="#FFFFFF" d="M26 14C20.5 14 17 17.5 17 23V76C17 82.5 21 87 27 87S37 82.5 37 76V34H66C73.5 34 79 31 84 25L88 20C90 17 87.5 14 82.5 14H26Z"/>
+<path fill="#51CDE5" d="M40 14H82.5C87.5 14 90 17 88 20L84 25C80 30 76 33 70 34H40L55 14Z"/>
+<path fill="#17699A" d="M37 45H70C76 45 81 49.5 81 55C81 60.5 76 65 70 65H37Z"/>
+<circle cx="80" cy="79" r="7.5" fill="#F6AA71"/></g>
+<text x="137" y="84" fill="#FFFFFF" font-family="Manrope,'DejaVu Sans',Arial,sans-serif" font-weight="800" font-size="68" letter-spacing="-3.5">frediian<tspan fill="#51CDE5">.</tspan></text></svg></a><div class="footer-message"><p>Tecnología que resuelve. Tú avanzas.</p><span>Desarrollo · Arquitectura · IA · Seguridad</span></div><a href="https://github.com/frediian" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><nav class="container footer-nav" aria-label="Navegación del pie"><a href="#top">Volver al inicio ↑</a><a href="#proyectos">Proyectos</a><a href="#soluciones">Soluciones</a><a href="#arquitectura-ia">Arquitectura e IA</a><a href="#sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav><div class="container footer-bottom"><span>© <span id="current-year">2026</span> Freddy Gordillo · Frediian</span><span>Atención en todo Ecuador</span></div></footer>
 
   <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title" aria-describedby="share-description">
     <div class="share-dialog-heading"><div><span class="eyebrow">LLEVA LA SOLUCIÓN CONTIGO</span><h2 id="share-title">Compartir servicio</h2></div><button class="share-close" type="button" aria-label="Cerrar vista para compartir" autofocus>×</button></div>
