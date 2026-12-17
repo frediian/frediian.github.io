@@ -1,22 +1,24 @@
-# frediian · Portafolio y servicios TI
+# Freddy Gordillo · Frediian
 
-Sitio estático en español, sin dependencias en producción. Compatible con GitHub Pages. El video de presentación de `https://frediian.dev/frediian-animated.mp4` se conserva en Sobre mí. El video, su póster y el retrato extraído se mantienen localmente en `assets/`; el póster también se utiliza en los metadatos.
+Portafolio profesional y servicios TI para empresas y equipos de selección. El sitio estático funciona sin dependencias externas en producción. La portada presenta a Freddy Gordillo y enlaza a EquipaYa y a sus repositorios públicos. «Sobre mí» reúne su método de trabajo, experiencia, formación y dos desplegables con tecnologías y la presentación animada.
 
-**Eslogan:** «Tecnología que resuelve. Tú avanzas.» Ubicación en Loja, Ecuador; atención directa en Loja, Zamora y Yantzaza, y reuniones agendadas para todo el país. La comparación con la primera versión está en [docs/REDISENO.md](docs/REDISENO.md).
+La portada local conserva temporalmente la ilustración de Frediian. Al reemplazarla por la fotografía profesional, conserva el archivo original fuera del repositorio, comprueba que el WebP pese menos de 100 000 bytes y elimina EXIF, XMP y datos de ubicación. No añadas el currículum completo al sitio. Las localidades de la sección de contacto indican cobertura comercial.
+
+**Eslogan** «Tecnología que resuelve. Tú avanzas.»
 
 ## Desarrollo local
 
 Desde `/workspace/frediian.github.io` (o la raíz de este repositorio):
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 No requiere Ruby, Jekyll, npm ni claves. La página se entrega directamente desde `index.html`; `.nojekyll` evita una compilación de Jekyll en GitHub Pages. Las fuentes Manrope y DM Sans están incluidas localmente, con sus licencias SIL Open Font License en `assets/fonts/`. No hay dependencias externas para renderizar la página.
 
 ## Validación
 
-Comprueba la portada y los recursos mediante peticiones HTTP locales. En un navegador revisa el menú móvil, las seis soluciones principales, las seis áreas operativas desplegables y los ejemplos conceptuales C4/IA, las preguntas frecuentes, el retorno al inicio y los botones contextuales de WhatsApp. El botón de consulta técnica solicita coordinar una cita de USD 40 por 2 horas; no realiza cobros ni reserva horarios automáticamente. El presupuesto de proyectos parte de USD 300; el valor final depende del tamaño del negocio y el alcance. No se asignan tarifas fijas a productos.
+Comprueba el retrato, los enlaces de proyectos, las tecnologías y los botones de contacto en escritorio y móvil. En un navegador revisa el menú móvil, las seis soluciones principales, las seis áreas operativas desplegables y los ejemplos conceptuales C4/IA, las preguntas frecuentes, el retorno al inicio y los botones contextuales de WhatsApp. El botón de consulta técnica solicita coordinar una cita de USD 40 por 2 horas; no realiza cobros ni reserva horarios automáticamente. El presupuesto de proyectos parte de USD 300; el valor final depende del tamaño del negocio y el alcance. No se asignan tarifas fijas a productos.
 
 El video tiene control de pausa, respeta la preferencia de movimiento reducido y se pausa fuera de pantalla. El número de contacto no aparece en texto ni en un enlace HTML: JavaScript construye el destino al pulsar un botón. Esto reduce la extracción básica, pero no impide que un rastreador con JavaScript o un usuario de WhatsApp obtenga el número. Ocultarlo por completo requeriría un intermediario de contacto y no un enlace directo a WhatsApp.
 
@@ -26,7 +28,7 @@ El video tiene control de pausa, respeta la preferencia de movimiento reducido y
 - Catálogo editable único: `content/services.json`. Generar tarjetas con `scripts/build_site.py`; el resto del contenido público y condiciones está en `index.html`.
 - Módulo conceptual de arquitectura: `content/architecture.html`, `assets/architecture.css` y `assets/architecture.js`.
 - Identidad v3: maestros en `assets/brand/logos/`, iconos en `assets/brand/iconos/` y [manual de diseño](docs/brand-v3/DESIGN.md). [Descargar kit SVG/CSS](assets/brand/frediian-identidad-v3.zip).
-- La cabecera y el pie usan los logos SVG inline para renderizar Manrope local correctamente. Se recorta el espacio sobrante del viewBox; el pie compacto omite el eslogan del maestro inverso para mantenerlo legible. Se preservan todos los maestros completos.
+- La cabecera y el pie combinan el símbolo de la portada en SVG con la marca en DM Sans local. Los archivos maestros de la identidad v3 se conservan para los materiales de servicios.
 - Estilos: `assets/styles.css`; paleta y tokens: `assets/brand/tokens.css`.
 - Mensajes y contacto: `assets/app.js`. Al cambiar estilos, scripts, tokens o favicon, actualiza su parámetro `v` en `index.html` para que las visitas anteriores reciban la versión nueva.
 - Configuración descriptiva de GitHub Pages: `_config.yml`.
@@ -64,7 +66,7 @@ El generador carga el catálogo único, produce doce PNG, valida dimensiones y z
 
 Si cambia el dominio público, actualiza `ORIGIN` en el generador y regenera las imágenes para actualizar sus QR y enlaces.
 
-Pruebas del menú de compartir, archivos descargados, enlaces, cancelaciones, recuperación de errores y navegación por teclado:
+Las pruebas cubren la navegación del portafolio, el contacto, el menú de compartir, las descargas, los enlaces, las cancelaciones, la recuperación de errores y el uso del teclado. Para usar un Chromium instalado en el sistema, define `CHROMIUM_EXECUTABLE` con la ruta del ejecutable.
 
 ```sh
 /workspace/.venvs/frediian-social/bin/python -m unittest discover -s tests -p test_share.py -v

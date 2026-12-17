@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Frediian favicon simple"><title>Frediian favicon simple</title><rect width="100" height="100" rx="22" fill="#102F46"/><g transform="translate(10 12) scale(.8)"><path fill="#FFFFFF" d="M26 14C20.5 14 17 17.5 17 23V76C17 82.5 21 87 27 87S37 82.5 37 76V34H66C73.5 34 79 31 84 25L88 20C90 17 87.5 14 82.5 14H26Z"/>
-<path fill="#51CDE5" d="M40 14H82.5C87.5 14 90 17 88 20L84 25C80 30 76 33 70 34H40L55 14Z"/>
-<path fill="#17699A" d="M37 45H70C76 45 81 49.5 81 55C81 60.5 76 65 70 65H37Z"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Frediian</title>
+  <rect width="64" height="64" rx="14" fill="#072641"/>
+  <path d="M13 44Q34 39 51 20" stroke="#fff" stroke-width="4" fill="none"/>
+  <circle cx="13" cy="44" r="8" fill="#fff"/>
+  <circle cx="51" cy="20" r="8" fill="#00ccea"/>
+</svg>

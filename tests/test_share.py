@@ -171,9 +171,10 @@ class SharingTests(unittest.TestCase):
     def test_brief_specialties_exact_slogan_and_architecture_tabs(self):
         self.configure()
         slogan = 'Tecnología que resuelve. Tú avanzas.'
-        self.assertEqual(' '.join(self.page.locator('h1').inner_text().split()), slogan)
+        self.assertEqual(self.page.locator('h1').inner_text(), 'Freddy Gordillo')
+        self.assertEqual(' '.join(self.page.locator('.hero-slogan').inner_text().split()), slogan)
         self.assertEqual(self.page.locator('.footer-message>p').inner_text(), slogan)
-        self.assertEqual(self.page.title(), 'Frediian | Desarrollo de Software, Arquitectura e IA')
+        self.assertEqual(self.page.title(), 'Freddy Gordillo | Ingeniero en Informática · Frediian')
         self.assertEqual(self.page.locator('[data-service-group="primary"]').count(), 6)
         self.assertEqual(self.page.locator('[data-service-group="operations"]').count(), 6)
         self.assertIsNone(self.page.locator('#servicios').get_attribute('open'))
@@ -203,6 +204,48 @@ class SharingTests(unittest.TestCase):
         tab = self.page.locator('#c4-tab-components').bounding_box()
         bar = self.page.locator('.c4-tabs').bounding_box()
         self.assertLessEqual(tab['x'] + tab['width'], bar['x'] + bar['width'])
+
+    def test_portfolio_navigation_projects_and_contact(self):
+        self.configure()
+        page = self.page
+        self.assertEqual(page.locator('.project a').evaluate_all('(links) => links.map(link => link.getAttribute("href"))'),
+                         ['https://equipaya.com', 'https://github.com/frediian?tab=repositories'])
+        for width in [320, 390, 540, 767, 768, 1024, 1536]:
+            with self.subTest(width=width):
+                page.set_viewport_size({'width': width, 'height': 844})
+                self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                first, second = [link.bounding_box() for link in page.locator('.hero-actions a').all()]
+                self.assertEqual(first['height'], second['height'])
+                if width < 768:
+                    self.assertEqual(first['width'], second['width'])
+                    self.assertLess(page.locator('.hero-portrait').bounding_box()['y'], first['y'])
+                else:
+                    self.assertEqual(first['y'], second['y'])
+                projects = [link.bounding_box() for link in page.locator('.project a').all()]
+                self.assertTrue(all(link['height'] >= 44 for link in projects))
+                if width >= 768:
+                    self.assertEqual(projects[0]['y'], projects[1]['y'])
+
+        page.set_viewport_size({'width': 390, 'height': 844})
+        page.locator('.hero-actions a').first.click()
+        page.wait_for_url(self.url + '#proyectos')
+        toggle = page.locator('.menu-toggle')
+        toggle.click()
+        page.keyboard.press('Escape')
+        self.assertEqual(toggle.get_attribute('aria-expanded'), 'false')
+        toggle.click()
+        page.locator('#main-menu a[href="#sobre-mi"]').click()
+        self.assertFalse(page.locator('#main-menu').is_visible())
+        page.locator('.skills-details summary').click()
+        skills = page.locator('.skills-details dl')
+        self.assertTrue(skills.is_visible())
+        for technology in ('AWS', 'Google Cloud', 'Azure DevOps', 'CI/CD', 'IBM Informix', 'SQL Server', 'Power BI'):
+            self.assertIn(technology, skills.inner_text())
+        page.locator('.about-contact').click()
+        page.wait_for_url(self.url + '#contacto')
+        page.evaluate('() => { window.open = url => { window.contactURL = new URL(url); }; }')
+        page.locator('.contact-direct button').click()
+        self.assertTrue(page.evaluate('contactURL.origin === "https://wa.me" && contactURL.searchParams.has("text")'))
 
     def test_legacy_qr_targets_reveal_their_collapsed_cards(self):
         self.configure()

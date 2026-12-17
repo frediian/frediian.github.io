@@ -30,13 +30,13 @@
   // This deters basic scrapers; any public WhatsApp destination can be decoded.
   const contactBytes = [98, 110, 100, 110, 111, 97, 111, 99, 96, 111, 97, 110];
   const contactMessages = {
-    general: 'Hola, frediian. Me gustaría consultar sobre tus servicios de software, arquitectura, inteligencia artificial y TI.',
-    project: 'Hola, frediian. Quisiera conversar sobre una solución de software, arquitectura o IA para mi negocio. Necesito: ',
-    control: 'Hola, frediian. Quisiera centralizar usuarios, equipos y dispositivos de mi negocio. Me interesa Active Directory y la gestión móvil compatible.',
-    budget: 'Hola, frediian. Quisiera revisar el alcance de una solución según mi presupuesto y el tamaño de mi negocio. Mi presupuesto es: ',
-    meeting: 'Hola, frediian. Quisiera coordinar una reunión. Mi ciudad es: ',
-    free: 'Hola, frediian. Me interesan las recomendaciones gratuitas. Mi consulta es: ',
-    technical: 'Hola, frediian. Quisiera coordinar una consulta técnica con cita previa de USD 40 por 2 horas. Mi caso es: '
+    general: 'Hola, Freddy. Vi tu perfil en Frediian y me gustaría conversar contigo sobre ',
+    project: 'Hola, Freddy. Quisiera conversar sobre una solución de software, arquitectura o IA para mi negocio. Necesito: ',
+    control: 'Hola, Freddy. Quisiera centralizar usuarios, equipos y dispositivos de mi negocio. Me interesa Active Directory y la gestión móvil compatible.',
+    budget: 'Hola, Freddy. Quisiera revisar el alcance de una solución según mi presupuesto y el tamaño de mi negocio. Mi presupuesto es: ',
+    meeting: 'Hola, Freddy. Quisiera coordinar una reunión. Mi ciudad es: ',
+    free: 'Hola, Freddy. Me interesan las recomendaciones gratuitas. Mi consulta es: ',
+    technical: 'Hola, Freddy. Quisiera coordinar una consulta técnica con cita previa de USD 40 por 2 horas. Mi caso es: '
   };
   const contactStatus = document.querySelector('#contact-status');
   let statusTimer;
@@ -54,9 +54,22 @@
   });
 
   const backToTop = document.querySelector('.back-to-top');
-  const updateTopButton = () => { backToTop.hidden = window.scrollY < 480; };
-  window.addEventListener('scroll', updateTopButton, { passive: true });
-  updateTopButton();
+  const sectionLinks = [...menu.querySelectorAll('a')].map(link => ({
+    link, section: document.querySelector(link.hash)
+  }));
+  const solutions = document.querySelector('#soluciones');
+  let currentLink;
+  const updateNavigation = () => {
+    backToTop.hidden = window.scrollY < solutions.offsetTop;
+    const active = sectionLinks.filter(({section}) => section.getBoundingClientRect().top <= 120).pop();
+    if (active === currentLink) return;
+    currentLink?.link.removeAttribute('aria-current');
+    active?.link.setAttribute('aria-current', 'location');
+    currentLink = active;
+  };
+  window.addEventListener('scroll', updateNavigation, { passive: true });
+  window.addEventListener('resize', updateNavigation);
+  updateNavigation();
   document.querySelector('#current-year').textContent = new Date().getFullYear();
 
   // Preserve links and QR codes that target services inside collapsed sections.
@@ -87,7 +100,9 @@
     videoToggle.querySelector('.playback-symbol').textContent = playing ? 'Ⅱ' : '▷';
     videoToggle.querySelector('.playback-label').textContent = playing ? 'Pausar animación' : 'Reproducir animación';
   };
-  const playVideo = () => video.play().catch(updatePlaybackButton);
+  const playVideo = () => {
+    if (video.closest('details').open) video.play().catch(updatePlaybackButton);
+  };
   videoToggle.hidden = false;
   video.addEventListener('play', updatePlaybackButton);
   video.addEventListener('pause', updatePlaybackButton);
