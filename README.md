@@ -2,7 +2,7 @@
 
 Portafolio profesional y servicios TI para empresas y equipos de selección. El sitio estático funciona sin dependencias externas en producción. La portada presenta a Freddy Gordillo y enlaza a EquipaYa y a sus repositorios públicos. «Sobre mí» reúne su método de trabajo, experiencia, formación y dos desplegables con tecnologías y la presentación animada.
 
-La portada local conserva temporalmente la ilustración de Frediian. Al reemplazarla por la fotografía profesional, conserva el archivo original fuera del repositorio, comprueba que el WebP pese menos de 100 000 bytes y elimina EXIF, XMP y datos de ubicación. No añadas el currículum completo al sitio. Las localidades de la sección de contacto indican cobertura comercial.
+La portada usa `assets/freddy-gordillo.webp` con una máscara de presentación en `assets/portrait-mask.svg`. Al sustituir el retrato, ajusta el contorno de la máscara, conserva el archivo original fuera del repositorio, comprueba que el WebP pese menos de 100 000 bytes y elimina EXIF, XMP y datos de ubicación. No añadas el currículum completo al sitio. Las localidades de la sección de contacto indican cobertura comercial.
 
 **Eslogan** «Tecnología que resuelve. Tú avanzas.»
 
