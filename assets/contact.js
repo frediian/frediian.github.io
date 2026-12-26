@@ -6,6 +6,7 @@
   const channels = form.querySelector('fieldset');
   const reply = form.querySelector('#reply-to');
   const send = form.querySelector('#contact-submit');
+  const waLink = form.querySelector('#whatsapp-open');
   const copy = form.querySelector('#contact-copy');
   const retry = form.querySelector('#contact-retry');
   const status = form.querySelector('#contact-status');
@@ -51,10 +52,17 @@
     return scriptReady;
   }
 
+  function clearWhatsappLink() {
+    if (!waLink) return;
+    waLink.hidden = true;
+    waLink.removeAttribute('href');
+  }
+
   function resetWidget() {
     session++;
     token = '';
     send.disabled = true;
+    clearWhatsappLink();
     if (widget !== undefined) window.turnstile.remove(widget);
     widget = undefined;
     container.hidden = true;
@@ -194,8 +202,13 @@
       if (current !== session) return;
       if (!response.ok) {
         const reason = {
+          400: 'Revisa que el mensaje y tu correo de respuesta sean válidos.',
           403: 'La verificación caducó. Vuelve a intentarlo.',
+          404: 'El servicio de contacto no está disponible en este dominio.',
+          413: 'El mensaje es demasiado largo. Acórtalo e inténtalo de nuevo.',
           429: 'Has alcanzado el límite de solicitudes. Espera un minuto.',
+          502: 'El proveedor de correo rechazó el envío. Puedes probar con WhatsApp o copiar tu mensaje.',
+          503: 'Este canal no está disponible en este momento. Puedes probar el otro canal o copiar tu mensaje.',
         };
         failure = reason[response.status] || failure;
         throw new Error();
@@ -212,7 +225,14 @@
       const destination = new URL(result.url);
       if (destination.origin !== 'https://wa.me' || destination.username || destination.password
         || !/^\/[1-9]\d{7,14}$/.test(destination.pathname)) throw new Error();
-      dialog.close();
+      // Expose a direct user-tap link so mobile browsers (iOS Safari / WebViews) can always
+      // open the native WhatsApp app or fall back to WhatsApp Web even if async redirect is blocked.
+      if (waLink) {
+        waLink.href = destination.href;
+        waLink.hidden = false;
+      }
+      channels.disabled = message.readOnly = false;
+      status.textContent = 'Si WhatsApp no se abre automáticamente, pulsa «Abrir WhatsApp» para continuar en la app o en WhatsApp Web.';
       location.assign(destination.href);
     } catch {
       if (current !== session) return;

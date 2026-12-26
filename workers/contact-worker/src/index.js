@@ -27,13 +27,22 @@ const fail = status => json({ok: false}, status);
 const email = value => typeof value === 'string' && value.length <= 254
   && /^[^\s@<>(),;:"\x00-\x1F\x7F]+@[^\s@<>(),;:"\x00-\x1F\x7F]+\.[a-z]{2,}$/i.test(value);
 
+const clean = value => (typeof value === 'string' ? value.trim() : '');
+const normalizePhone = value => clean(value).replace(/[\s+()-]+/g, '');
+
 function channels(env) {
-  const whatsapp = /^[1-9][0-9]{7,14}$/.test(env.WHATSAPP_NUMBER || '');
-  const mail = Boolean(env.RESEND_API_KEY && email(env.EMAIL_FROM) && email(env.CONTACT_EMAIL));
-  if (!env.CONTACT_LIMIT || !env.TURNSTILE_SECRET_KEY || !env.TURNSTILE_SITE_KEY || !(whatsapp || mail)) {
+  const sitekey = clean(env.TURNSTILE_SITE_KEY);
+  const secret = clean(env.TURNSTILE_SECRET_KEY);
+  const wa = normalizePhone(env.WHATSAPP_NUMBER);
+  const from = clean(env.EMAIL_FROM);
+  const to = clean(env.CONTACT_EMAIL);
+  const apiKey = clean(env.RESEND_API_KEY);
+  const whatsapp = /^[1-9][0-9]{7,14}$/.test(wa);
+  const mail = Boolean(apiKey && email(from) && email(to));
+  if (!env.CONTACT_LIMIT || !secret || !sitekey || !(whatsapp || mail)) {
     return {active: false};
   }
-  return {active: true, sitekey: env.TURNSTILE_SITE_KEY, whatsapp, email: mail};
+  return {active: true, sitekey, whatsapp, email: mail};
 }
 
 async function readBody(request) {
@@ -64,10 +73,23 @@ async function verify(secret, token, ip, channel) {
     redirect: 'error',
     signal: AbortSignal.timeout(7000),
   });
-  if (!response.ok) return false;
+  if (!response.ok) {
+    console.error(JSON.stringify({stage: 'turnstile', status: response.status}));
+    return false;
+  }
   const data = await response.json();
-  return data.success === true && data.hostname === 'frediian.dev'
+  const valid = data.success === true && data.hostname === 'frediian.dev'
     && data.action === 'contact_' + channel;
+  if (!valid) {
+    console.warn(JSON.stringify({
+      stage: 'turnstile_rejected',
+      success: data.success === true,
+      hostnameMatch: data.hostname === 'frediian.dev',
+      actionMatch: data.action === 'contact_' + channel,
+      errors: Array.isArray(data['error-codes']) ? data['error-codes'].slice(0, 5) : [],
+    }));
+  }
+  return valid;
 }
 
 async function contact(request, env) {
@@ -96,37 +118,45 @@ async function contact(request, env) {
   }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return fail(400);
   const {intent, message, replyTo, turnstileToken} = body;
+  const trimmedMessage = typeof message === 'string' ? message.trim() : '';
+  const trimmedReply = typeof replyTo === 'string' ? replyTo.trim() : '';
   if (typeof intent !== 'string' || !Object.hasOwn(SUBJECTS, intent)) return fail(400);
-  if (typeof message !== 'string' || !message.trim() || message.length > 1200) return fail(400);
-  if (channel === 'email' && !email(replyTo)) return fail(400);
+  if (typeof message !== 'string' || !trimmedMessage || message.length > 1200) return fail(400);
+  if (channel === 'email' && !email(trimmedReply)) return fail(400);
   if (typeof turnstileToken !== 'string' || !turnstileToken || turnstileToken.length > 2048) return fail(403);
-  if (!await verify(env.TURNSTILE_SECRET_KEY, turnstileToken, ip, channel)) return fail(403);
+  if (!await verify(clean(env.TURNSTILE_SECRET_KEY), turnstileToken, ip, channel)) return fail(403);
 
   if (channel === 'whatsapp') {
-    const url = new URL('https://wa.me/' + env.WHATSAPP_NUMBER);
-    url.searchParams.set('text', message.trim());
-    return json({ok: true, url: url.href});
+    // Encode spaces as %20 instead of '+' so both WhatsApp mobile apps and WhatsApp Web preserve text cleanly.
+    const waNumber = normalizePhone(env.WHATSAPP_NUMBER);
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(trimmedMessage)}`;
+    return json({ok: true, url});
   }
 
   // Never let the request select a recipient, sender or subject.
   const result = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: {Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json'},
+    headers: {Authorization: 'Bearer ' + clean(env.RESEND_API_KEY), 'Content-Type': 'application/json'},
     redirect: 'error',
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify({
-      from: env.EMAIL_FROM, to: [env.CONTACT_EMAIL], reply_to: replyTo,
-      subject: 'Frediian — ' + SUBJECTS[intent], text: message.trim(),
+      from: clean(env.EMAIL_FROM), to: [clean(env.CONTACT_EMAIL)], reply_to: trimmedReply,
+      subject: 'Frediian — ' + SUBJECTS[intent], text: trimmedMessage,
     }),
   });
-  return result.ok ? json({ok: true, mode: 'sent'}) : fail(502);
+  if (!result.ok) {
+    console.error(JSON.stringify({stage: 'resend', status: result.status}));
+    return fail(502);
+  }
+  return json({ok: true, mode: 'sent'});
 }
 
 export default {
   async fetch(request, env) {
     try {
       return await contact(request, env);
-    } catch {
+    } catch (error) {
+      console.error(JSON.stringify({stage: 'worker_error', type: error?.name || 'Error'}));
       return fail(503);
     }
   },
