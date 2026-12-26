@@ -1,0 +1,22 @@
+{
+  "publico": {
+    "key":"mi-producto",
+    "visibility":"public",
+    "status":"live",
+    "name":"Nombre del producto",
+    "description":"Función principal y público.",
+    "url":"https://ejemplo.com/",
+    "stack":["Tecnología"],
+    "images":[{"file":"mi-producto.webp","alt":"Descripción de la pantalla"}]
+  },
+  "privado": {
+    "key":"mi-caso",
+    "visibility":"private",
+    "status":"case_study",
+    "name":"Nombre funcional sin cliente",
+    "description":"Necesidad, participación y resultado verificable.",
+    "stack":[],
+    "images":[],
+    "example":"Ejemplo de uso con datos ficticios."
+  }
+}

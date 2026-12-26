@@ -1,0 +1,17 @@
+{
+  "name": "frediian-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Desarrollo web y móvil, tiendas en línea, facturación electrónica, reportes de Power BI y seguridad para empresas y cooperativas en Ecuador.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "python3 scripts/build_site.py && node --check server.js",
+    "test:contact": "node --test tests/contact-worker.test.js",
+    "lint": "node --check server.js && node --check assets/app.js && node --check assets/contact.js && node --check workers/contact-worker/src/index.js && node --check assets/architecture.js && node --check assets/share.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

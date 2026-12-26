@@ -1,0 +1,14 @@
+name = "frediian-contact-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-15"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "frediian.dev/api/contact/*"
+zone_name = "frediian.dev"
+
+[[ratelimits]]
+name = "CONTACT_LIMIT"
+namespace_id = "31027"
+simple = { limit = 5, period = 60 }

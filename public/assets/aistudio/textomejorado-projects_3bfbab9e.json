@@ -1,0 +1,100 @@
+[
+  {
+    "key": "rumbo",
+    "visibility": "public",
+    "status": "live",
+    "name": "RUMBO",
+    "description": "Compara indicadores de cooperativas ecuatorianas y proyecta cartera, captaciones y mora con datos públicos de la SEPS y el BCE.",
+    "url": "https://rumbo.frediian.dev/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Python",
+      "SQL"
+    ],
+    "images": [
+      {
+        "file": "rumbo.webp",
+        "alt": "Buscador de cooperativas y panel de análisis de RUMBO"
+      }
+    ]
+  },
+  {
+    "key": "equipaya",
+    "visibility": "public",
+    "status": "live",
+    "name": "EquipaYa",
+    "description": "Tienda en línea con catálogo, búsqueda y gestión de pedidos. Calcula el precio según el medio de pago y conecta los pedidos con la facturación electrónica.",
+    "url": "https://equipaya.com/",
+    "stack": [
+      "WordPress",
+      "WooCommerce",
+      "API de facturación"
+    ],
+    "images": [
+      {
+        "file": "equipaya.webp",
+        "alt": "Catálogo de EquipaYa con categorías y precios según el medio de pago"
+      }
+    ]
+  },
+  {
+    "key": "sri-woocommerce",
+    "visibility": "private",
+    "status": "case_study",
+    "name": "Facturación electrónica desde WooCommerce",
+    "description": "Conecté la tienda con una API privada. Al aprobar y despachar el pedido, el sistema toma los datos de la compra y envía la factura al SRI sin volver a digitarlos.",
+    "stack": [
+      "WooCommerce",
+      "API privada",
+      "SRI"
+    ],
+    "images": []
+  },
+  {
+    "key": "sri-xml",
+    "visibility": "private",
+    "status": "case_study",
+    "name": "De 3 envíos al día a facturas enviadas en minutos",
+    "description": "Antes, una tarea automática enviaba las facturas al SRI solo 3 veces al día. Desarrollé una API en C# que toma los XML del sistema existente, los valida, los firma y los envía cada 1 o 5 minutos, según se configure: de forma individual si hay una factura, o en lote si hay varias.",
+    "stack": [
+      "C#",
+      "XML",
+      "Firma electrónica"
+    ],
+    "images": []
+  },
+  {
+    "key": "operaciones",
+    "visibility": "private",
+    "status": "case_study",
+    "name": "Automatización de un sistema financiero",
+    "description": "En una cooperativa creé servicios en Linux para ejecutar tareas del sistema central. Optimicé consultas en Informix y SQL Server y automaticé la preparación de datos con Power Query para publicar informes de Power BI en la web.",
+    "stack": [
+      "Linux",
+      "IBM Informix",
+      "SQL Server",
+      "Power BI"
+    ]
+  },
+  {
+    "key": "renovacion",
+    "visibility": "private",
+    "status": "case_study",
+    "name": "Contratos y renovación de equipos",
+    "description": "Asesoro bajo demanda a una cooperativa del segmento 4 en proyectos y compras de tecnología. Reviso contratos antes de su aprobación y negocio las condiciones con proveedores.",
+    "stack": []
+  },
+  {
+    "key": "mantenimiento",
+    "visibility": "private",
+    "status": "case_study",
+    "name": "Mantenimiento de sitios de cooperativas",
+    "description": "Actualicé sitios en WordPress, corregí problemas en complementos vulnerables y mejoré la presentación de los servicios. Preparé propuestas para renovar las páginas institucionales.",
+    "stack": [
+      "WordPress",
+      "PHP",
+      "JavaScript"
+    ]
+  }
+]
