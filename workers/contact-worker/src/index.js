@@ -70,10 +70,10 @@ async function verify(secret, token, ip, channel) {
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     body: new URLSearchParams({secret, response: token, remoteip: ip}),
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(7000),
   });
-  if (!response.ok) {
+  if (response.type === 'opaqueredirect' || !response.ok) {
     console.error(JSON.stringify({stage: 'turnstile', status: response.status}));
     return false;
   }
@@ -92,7 +92,8 @@ async function verify(secret, token, ip, channel) {
   return valid;
 }
 
-async function contact(request, env) {
+async function contact(request, env, ctx) {
+  ctx.step = 'route';
   const {origin, pathname} = new URL(request.url);
   if (origin !== ORIGIN || !pathname.startsWith(PREFIX)) return fail(404);
   const channel = pathname.slice(PREFIX.length);
@@ -107,9 +108,11 @@ async function contact(request, env) {
   }
   const ip = request.headers.get('cf-connecting-ip');
   if (!ip) return fail(403);
+  ctx.step = 'rate_limit';
   const {success} = await env.CONTACT_LIMIT.limit({key: ip});
   if (!success) return fail(429);
 
+  ctx.step = 'read_body';
   let body;
   try {
     body = await readBody(request);
@@ -124,27 +127,30 @@ async function contact(request, env) {
   if (typeof message !== 'string' || !trimmedMessage || message.length > 1200) return fail(400);
   if (channel === 'email' && !email(trimmedReply)) return fail(400);
   if (typeof turnstileToken !== 'string' || !turnstileToken || turnstileToken.length > 2048) return fail(403);
+  ctx.step = 'turnstile_fetch';
   if (!await verify(clean(env.TURNSTILE_SECRET_KEY), turnstileToken, ip, channel)) return fail(403);
 
   if (channel === 'whatsapp') {
     // Encode spaces as %20 instead of '+' so both WhatsApp mobile apps and WhatsApp Web preserve text cleanly.
+    ctx.step = 'whatsapp_url';
     const waNumber = normalizePhone(env.WHATSAPP_NUMBER);
     const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(trimmedMessage)}`;
     return json({ok: true, url});
   }
 
   // Never let the request select a recipient, sender or subject.
+  ctx.step = 'resend_fetch';
   const result = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {Authorization: 'Bearer ' + clean(env.RESEND_API_KEY), 'Content-Type': 'application/json'},
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify({
       from: clean(env.EMAIL_FROM), to: [clean(env.CONTACT_EMAIL)], reply_to: trimmedReply,
       subject: 'Frediian — ' + SUBJECTS[intent], text: trimmedMessage,
     }),
   });
-  if (!result.ok) {
+  if (result.type === 'opaqueredirect' || !result.ok) {
     console.error(JSON.stringify({stage: 'resend', status: result.status}));
     return fail(502);
   }
@@ -153,10 +159,11 @@ async function contact(request, env) {
 
 export default {
   async fetch(request, env) {
+    const ctx = {step: 'init'};
     try {
-      return await contact(request, env);
+      return await contact(request, env, ctx);
     } catch (error) {
-      console.error(JSON.stringify({stage: 'worker_error', type: error?.name || 'Error'}));
+      console.error(JSON.stringify({stage: 'worker_error', step: ctx.step, type: error?.name || 'Error'}));
       return fail(503);
     }
   },

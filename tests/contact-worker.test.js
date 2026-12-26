@@ -26,6 +26,7 @@ function post(name, data = body, config = env, custom = {}) {
 function mockedServices(t, verify = {}, status = 200) {
   const sent = [];
   t.mock.method(globalThis, 'fetch', async (destination, options) => {
+    assert.equal(options.redirect, 'manual');
     if (destination === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
       assert.equal(options.body.get('remoteip'), headers['cf-connecting-ip']);
       assert.equal(options.body.get('response'), body.turnstileToken);
@@ -110,3 +111,28 @@ test('no direct email fallback when a secret or provider is unavailable', async 
   assert.equal(failure.status,502);
   assert.deepEqual(await failure.json(), {ok:false});
 });
+
+test('normalizes formatted WhatsApp numbers and encodes spaces as %20', async t => {
+  mockedServices(t);
+  const formatted = {...env, WHATSAPP_NUMBER: ' +1 (202) 555-0145 '};
+  const response = await post('whatsapp', {...body, message: 'Hola quiero una web'}, formatted);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.url, 'https://wa.me/12025550145?text=Hola%20quiero%20una%20web');
+});
+
+test('rejects 3xx redirect responses from Turnstile and Resend', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response(null, {
+    status: 302,
+    headers: {Location: 'https://example.net/redirect'},
+  }));
+  const wa = await post('whatsapp');
+  assert.equal(wa.status, 403);
+  assert.deepEqual(await wa.json(), {ok: false});
+
+  mockedServices(t, {action: 'contact_email'}, 302);
+  const mail = await post('email', emailBody);
+  assert.equal(mail.status, 502);
+  assert.deepEqual(await mail.json(), {ok: false});
+});
+
